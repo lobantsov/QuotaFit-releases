@@ -1,0 +1,35 @@
+# Lives in the public releases repository (the setup script copies it there). The private build pushes
+# QuotaFit.apk and version.json to the "incoming" branch; this turns them into a release with the
+# repository's own token, so no personal access token is needed.
+name: Release
+
+on:
+  push:
+    branches: [incoming]
+
+concurrency:
+  group: release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(jq -er '.versionCode | numbers' version.json)
+          name=$(jq -er .versionName version.json)
+          [ "$(jq -r .sha256 version.json)" = "$(sha256sum QuotaFit.apk | cut -d' ' -f1)" ]
+          if gh release view "v$code" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version $name is already published"
+          else
+            gh release create "v$code" QuotaFit.apk version.json \
+              --repo "$GITHUB_REPOSITORY" --target main --title "QuotaFit $name" --notes "" --latest
+          fi
