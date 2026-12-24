@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Publish
         env:
@@ -27,6 +27,20 @@ jobs:
           code=$(jq -er '.versionCode | numbers' version.json)
           name=$(jq -er .versionName version.json)
           [ "$(jq -r .sha256 version.json)" = "$(sha256sum QuotaFit.apk | cut -d' ' -f1)" ]
+
+          # Both files come in one push, so the checksum says nothing about who made the APK. The certificate
+          # does: it has to be the one written in the main branch, which the pushing key cannot change.
+          expected=$(gh api -H 'Accept: application/vnd.github.raw' \
+            "repos/$GITHUB_REPOSITORY/contents/signing-certificate.txt?ref=main" | tr -d '[:space:]')
+          [[ $expected =~ ^[0-9a-f]{64}$ ]] || { echo "::error::No signing-certificate.txt in main"; exit 1; }
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | grep -E '/[0-9.]+/$' | sort -V | tail -1)
+          certificate=$("$tools/apksigner" verify --print-certs QuotaFit.apk |
+            grep -oE 'certificate SHA-256 digest: [0-9a-f]{64}' | cut -d' ' -f4 | sort -u)
+          [ "$certificate" = "$expected" ] || { echo "::error::The APK is signed with another key"; exit 1; }
+          badging=$("$tools/aapt2" dump badging QuotaFit.apk)
+          grep -q "^package: name='com.quotafit.app' versionCode='$code' " <<<"$badging" ||
+            { echo "::error::Not QuotaFit version $code"; exit 1; }
+
           if gh release view "v$code" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version $name is already published"
           else
