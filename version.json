@@ -1,0 +1,90 @@
+{
+  "versionCode": 258,
+  "versionName": "1.0.258",
+  "apk": "https://github.com/lobantsov/QuotaFit-releases/releases/download/v258/QuotaFit.apk",
+  "sha256": "d31badc33de3d732f27a9e7485630a4e4be660ddad78be93278d1e1fa81495fb",
+  "size": 21285529,
+  "history": [
+    {
+      "versionCode": 258,
+      "versionName": "1.0.258",
+      "notes": [
+        "Ваші цілі калорій, білків, жирів і вуглеводів, об’єми води та ціль ваги зберігаються в акаунті й повертаються на новому телефоні чи після перевстановлення."
+      ],
+      "notesEn": [
+        "Your calorie and macro targets, water volumes and weight goal are saved to your account and come back on a new phone or after a reinstall."
+      ]
+    },
+    {
+      "versionCode": 257,
+      "versionName": "1.0.257",
+      "notes": [
+        "Після встановлення застосунок спершу пропонує увійти або створити акаунт. Якщо дані вже є в акаунті, анкету заповнювати не треба."
+      ],
+      "notesEn": [
+        "After installing, the app first offers to sign in or create an account. If your account already has your data, there is no profile to fill in."
+      ]
+    },
+    {
+      "versionCode": 256,
+      "versionName": "1.0.256",
+      "notes": [
+        "Назви днів у календарі тренувань більше не обрізаються.",
+        "Акаунт можна видалити разом із даними в хмарі, підтвердити пошту й відновити забутий пароль. У налаштуваннях є політика приватності.",
+        "У таблиці тренувань з експорту видно, скільки тривали паузи.",
+        "Відновлення з файлу безпечніше: пошкоджений файл не зламає застосунок, а ви самі вирішуєте, чи змінювати дані в хмарі.",
+        "Якщо свій об’єм води не можна додати, застосунок пояснює чому.",
+        "Дата народження більше не може зсунутися на день після зміни часового поясу.",
+        "Шаблон запиту на план тренування копіюється мовою застосунку: українською або англійською.",
+        "Тренування без жодного підходу більше не потрапляє в історію, і застосунок каже про це перед завершенням.",
+        "Дві страви, від яких ще є залишок, більше не можуть мати однакову назву."
+      ],
+      "notesEn": [
+        "Day names in the workout calendar are no longer cut off.",
+        "You can delete your account with its cloud data, confirm your email and recover a forgotten password. The settings have a privacy policy.",
+        "The exported workouts table shows how long the pauses lasted.",
+        "Restoring from a file is safer: a damaged file cannot break the app, and you decide whether the cloud data changes.",
+        "When a custom water volume cannot be added, the app says why.",
+        "Your birth date can no longer shift by a day after a time zone change.",
+        "The workout plan request template is now copied in the app language, Ukrainian or English.",
+        "A workout without a single logged set no longer goes into the history, and the app says so before you finish.",
+        "Two dishes that still have some left can no longer share a name."
+      ]
+    },
+    {
+      "versionCode": 229,
+      "versionName": "1.0.229",
+      "notes": [
+        "Дрібні покращення та виправлення."
+      ],
+      "notesEn": [
+        "Small improvements and fixes."
+      ]
+    },
+    {
+      "versionCode": 228,
+      "versionName": "1.0.228",
+      "notes": [
+        "«Що нового» тепер показується мовою застосунку, а в англійському заголовку більше немає зайвої риски."
+      ],
+      "notesEn": [
+        "\"What's new\" now follows the app language, and its title no longer shows a stray backslash."
+      ]
+    },
+    {
+      "versionCode": 227,
+      "versionName": "1.0.227",
+      "notes": [
+        "Віджет більше не закриває незбережену форму: спершу застосунок питає, чи відкинути зміни.",
+        "Після зміни часового поясу час і дати оновлюються одразу, без перезапуску застосунку."
+      ]
+    },
+    {
+      "versionCode": 225,
+      "versionName": "1.0.225",
+      "notes": [
+        "Видно, скільки оновлень вийшло і що нового в кожному."
+      ]
+    }
+  ]
+}
